@@ -1,0 +1,25 @@
+class Solution:
+    def minOperations(self, logs: List[str]) -> int:
+
+        depth = 0
+
+        i = 0
+
+        for i in range(len(logs)):
+
+            if "."  not in logs[i]:
+                depth+=1
+            
+            elif "../" in logs[i]:
+                depth-=1
+            
+            if depth < 0:
+                depth = 0
+
+
+        return depth    
+        
+
+
+        
+        
